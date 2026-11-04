@@ -14,7 +14,7 @@ export function kaynakTemizle(kaynak?: string) {
 
 export function appStoreLink(kaynak?: string) {
   const slug = kaynakTemizle(kaynak);
-  return `https://apps.apple.com/app/apple-store/id${APP_STORE_ID}?pt=129363767&ct=site-${slug}&mt=8`;
+  return `https://apps.apple.com/tr/app/apple-store/id${APP_STORE_ID}?pt=129363767&ct=site-${slug}&mt=8`;
 }
 
 export function playStoreLink(kaynak?: string) {
