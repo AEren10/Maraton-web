@@ -4,8 +4,15 @@ import { AracIzgarasi } from "../AracIzgarasi";
 import { BilgiKartlari } from "../icerik/BilgiKartlari";
 import { SSSListesi } from "../icerik/SSSListesi";
 import { MaratonBolumu } from "../icerik/MaratonBolumu";
-import { BeklemeListesi } from "../BeklemeListesi";
 import { SiraKaydirici } from "../araclar/SiraKaydirici";
+
+const LISTE_SAYFALARI = [
+  { href: "/araclar", ad: "Tüm araçlar" },
+  { href: "/bolum", ad: "Bölümler kaç net ister" },
+  { href: "/net", ad: "Kaç net kaç sıralama" },
+  { href: "/net-rotasi", ad: "Hedef net rotaları" },
+  { href: "/karsilastir", ad: "Bölüm karşılaştırmaları" },
+];
 
 export function AnaSayfaBolumleri() {
   return (
@@ -65,6 +72,18 @@ export function AnaSayfaBolumleri() {
         alt="Hiçbirinde e-posta istenmiyor, kayıt yok. Girdiğin sayılar tarayıcından çıkmıyor."
       >
         <AracIzgarasi />
+        <nav aria-label="Bölüm, net ve rota dizinleri" className="mt-8">
+          <p className="etiket">Arşiv ve dizinler</p>
+          <ul className="mt-3 flex flex-wrap gap-2.5">
+            {LISTE_SAYFALARI.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="btn btn-sessiz px-4 py-2.5 text-[14px]">
+                  {l.ad} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Bolum>
 
       <Bolum
@@ -79,7 +98,6 @@ export function AnaSayfaBolumleri() {
           </Link>
         </p>
       </Bolum>
-
 
       <Bolum
         etiket="Sık sorulanlar"
@@ -97,16 +115,7 @@ export function AnaSayfaBolumleri() {
       </Bolum>
 
       <Bolum etiket="Maraton">
-        <div>
-          <MaratonBolumu detayLinki />
-          <div className="mt-8 max-w-[720px]">
-            <BeklemeListesi
-              kaynak="ana-sayfa"
-              baslik="Sıralama verileri güncellenince haber verelim mi?"
-              metin="Bu sitedeki bütün sıra ve net karşılıkları 2025 yerleştirmesine dayanıyor. Yeni yılın sonuçları açıklandığında sayılar değişecek; güncellendiğinde tek bir e-posta gönderiyoruz. Bir de ÖSYM başvuru ve tercih tarihlerini hatırlatıyoruz."
-            />
-          </div>
-        </div>
+        <MaratonBolumu detayLinki />
       </Bolum>
     </>
   );

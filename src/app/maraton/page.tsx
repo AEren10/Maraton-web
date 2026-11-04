@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { MaratonBolumu } from "@/components/icerik/MaratonBolumu";
-import { BeklemeListesi } from "@/components/BeklemeListesi";
-import { yazilimUygulamasi } from "@/lib/schema";
+import { kirintiYolu, sayfaMetasi, yazilimUygulamasi } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Maraton: YKS Deneme Takibi ve Çalışma Planı",
+export const metadata: Metadata = sayfaMetasi({
+  title: "Maraton: YKS Deneme Takibi ve Çalışma Planı | Maraton",
   description:
     "YKS için günlük çalışma rotası, TYT AYT deneme takibi, net grafiği, yanlış defteri ve ders ders analiz. Maraton ile her gün ne çalışacağını bil.",
-  alternates: { canonical: "/maraton" },
-  openGraph: {
-    url: "https://maratonapp.com/maraton",
-    title: "Maraton: YKS Deneme Takibi ve Çalışma Planı",
-    description:
-      "Günlük çalışma rotası, TYT AYT deneme takibi, net grafiği ve yanlış defteri tek uygulamada.",
-  },
-};
+  yol: "/maraton",
+});
 
 export default function MaratonSayfasi() {
   return (
     <>
+      <JsonLd
+        data={kirintiYolu([
+          { ad: "Ana sayfa", yol: "/" },
+          { ad: "Maraton uygulaması", yol: "/maraton" },
+        ])}
+      />
       <JsonLd data={yazilimUygulamasi} />
       <section className="sinir py-14 sm:py-20">
         <h1 className="text-[clamp(28px,5vw,46px)] leading-tight">
@@ -31,9 +30,6 @@ export default function MaratonSayfasi() {
         </p>
         <div className="mt-12">
           <MaratonBolumu />
-          <div className="mt-8 max-w-[720px]">
-            <BeklemeListesi kaynak="maraton-sayfasi" />
-          </div>
         </div>
       </section>
     </>

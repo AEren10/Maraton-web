@@ -2,15 +2,11 @@ import { BOLUMLER, type Bolum } from "./bolumler";
 import { netTavanindaMi, tipikDagilim, toplamNetTahmini } from "@/lib/dagilim";
 import { slugla } from "@/lib/slug";
 
-/* ---------- net → sıralama sayfaları ---------- */
-
 export const NET_ARALIGI = { en_az: 40, en_cok: 115 };
-
 export const NETLER = Array.from(
   { length: NET_ARALIGI.en_cok - NET_ARALIGI.en_az + 1 },
   (_, i) => NET_ARALIGI.en_az + i
 );
-
 export const netSlug = (net: number) => `${net}-net-kac-siralama`;
 
 export const netSlugCoz = (slug: string) => {
@@ -20,25 +16,26 @@ export const netSlugCoz = (slug: string) => {
   return NETLER.includes(net) ? net : null;
 };
 
-/** Bu netin sırasıyla girilebilen bölümler, en seçiciden başlayarak. */
 export function netinBolumleri(net: number) {
   const { sira } = tipikDagilim(net);
-  return [...BOLUMLER]
-    .filter((b) => b.sonSira >= sira)
-    .sort((a, b) => a.ustSira - b.ustSira);
+  return [...BOLUMLER].filter((b) => b.sonSira >= sira).sort((a, b) => a.ustSira - b.ustSira);
 }
 
-export const komsuNetler = (net: number) =>
-  [net - 10, net - 5, net - 1, net + 1, net + 5, net + 10].filter(
-    (n) => n >= NET_ARALIGI.en_az && n <= NET_ARALIGI.en_cok
-  );
-
-/* ---------- bölüm → net sayfaları ---------- */
+export const komsuNetler = (net: number) => {
+  const farklar = [-10, -5, -2, -1, 1, 2, 5, 10, -15, 15, -20, 20];
+  const secilen: number[] = [];
+  for (const f of farklar) {
+    const aday = net + f;
+    if (aday >= NET_ARALIGI.en_az && aday <= NET_ARALIGI.en_cok && !secilen.includes(aday)) {
+      secilen.push(aday);
+    }
+    if (secilen.length >= 8) break;
+  }
+  return secilen.sort((a, b) => a - b);
+};
 
 export const bolumSlug = (b: Bolum) => `${slugla(b.ad)}-kac-net`;
-
-export const bolumSlugCoz = (slug: string) =>
-  BOLUMLER.find((b) => bolumSlug(b) === slug) ?? null;
+export const bolumSlugCoz = (slug: string) => BOLUMLER.find((b) => bolumSlug(b) === slug) ?? null;
 
 export function bolumNetleri(b: Bolum) {
   const zor = toplamNetTahmini(b.ustSira);
@@ -50,21 +47,18 @@ export function bolumNetleri(b: Bolum) {
 }
 
 export const benzerBolumler = (b: Bolum) =>
-  BOLUMLER.filter((x) => x.alan === b.alan && x.ad !== b.ad)
-    .sort((x, y) => Math.abs(x.sonSira - b.sonSira) - Math.abs(y.sonSira - b.sonSira))
-    .slice(0, 6);
+  BOLUMLER.filter((x) => x.ad !== b.ad)
+    .sort((x, y) => {
+      const ayni = (x.alan === b.alan ? 0 : 1) - (y.alan === b.alan ? 0 : 1);
+      return ayni !== 0 ? ayni : Math.abs(x.sonSira - b.sonSira) - Math.abs(y.sonSira - b.sonSira);
+    })
+    .slice(0, 7);
 
-/* ---------- "X netten Y nete" rota sayfaları ---------- */
-
-// Öğrenciler yuvarlak hedefler arıyor: "54 netten 72 nete" gibi. Başlangıç
-// her net olabilir, hedef ise tipik hedeflerden biri.
 const BASLANGIC = Array.from({ length: 46 }, (_, i) => 40 + i);
-const HEDEFLER = [60, 65, 70, 72, 75, 80, 85, 90, 100];
-
+export const ROTA_HEDEFLERI = [60, 65, 70, 72, 75, 80, 85, 90, 100];
 export const ROTALAR = BASLANGIC.flatMap((bas) =>
-  HEDEFLER.filter((son) => son - bas >= 6 && son - bas <= 40).map((son) => ({ bas, son }))
+  ROTA_HEDEFLERI.filter((son) => son - bas >= 6 && son - bas <= 40).map((son) => ({ bas, son }))
 );
-
 export const rotaSlug = (bas: number, son: number) => `${bas}-netten-${son}-nete`;
 
 export const rotaSlugCoz = (slug: string) => {
@@ -75,10 +69,11 @@ export const rotaSlugCoz = (slug: string) => {
   return ROTALAR.find((r) => r.bas === bas && r.son === son) ?? null;
 };
 
-/**
- * Toplam neti dört derse makul biçimde dağıtır; programatik sayfalarda
- * örnek bir başlangıç tablosu üretmek için kullanılır.
- */
+export const komsuRotalar = (bas: number, son: number) =>
+  ROTALAR.filter((r) => !(r.bas === bas && r.son === son))
+    .sort((a, b) => Math.abs(a.bas - bas) * 2 + Math.abs(a.son - son) - (Math.abs(b.bas - bas) * 2 + Math.abs(b.son - son)))
+    .slice(0, 7);
+
 export function ornekDagilim(toplam: number) {
   const pay = { turkce: 0.36, matematik: 0.28, sosyal: 0.19, fen: 0.17 };
   const tavan = { turkce: 40, matematik: 40, sosyal: 20, fen: 20 };
@@ -93,9 +88,6 @@ export function ornekDagilim(toplam: number) {
   return ham;
 }
 
-/* ---------- bölüm karşılaştırma sayfaları ---------- */
-
-/** Öğrencilerin gerçekten yan yana koyduğu, sıra bandı uzak olsa da aranan çiftler. */
 const ELLE_CIFTLER: [string, string][] = [
   ["Tıp", "Diş Hekimliği"],
   ["Tıp", "Eczacılık"],
@@ -110,7 +102,6 @@ const ELLE_CIFTLER: [string, string][] = [
   ["İşletme", "İktisat"],
 ];
 
-/** Aynı alandan, sıra bandı birbirine yakın bölüm çiftleri. */
 export const KARSILASTIRMALAR = (() => {
   const ciftler: { a: Bolum; b: Bolum }[] = [];
   const eklendi = new Set<string>();
@@ -121,33 +112,28 @@ export const KARSILASTIRMALAR = (() => {
     eklendi.add(anahtar);
     ciftler.push(a.ustSira <= b.ustSira ? { a, b } : { a: b, b: a });
   };
-
-  for (const [x, y] of ELLE_CIFTLER) {
-    ekle(
-      BOLUMLER.find((b) => b.ad === x),
-      BOLUMLER.find((b) => b.ad === y)
-    );
-  }
-
+  for (const [x, y] of ELLE_CIFTLER) ekle(BOLUMLER.find((b) => b.ad === x), BOLUMLER.find((b) => b.ad === y));
   for (const alan of ["Sayısal", "Eşit Ağırlık", "Sözel", "Dil"] as const) {
-    const liste = BOLUMLER.filter((x) => x.alan === alan).sort(
-      (x, y) => x.ustSira - y.ustSira
-    );
+    const liste = BOLUMLER.filter((x) => x.alan === alan).sort((x, y) => x.ustSira - y.ustSira);
     for (let i = 0; i < liste.length; i++) {
-      for (let j = i + 1; j < Math.min(i + 4, liste.length); j++) {
-        ekle(liste[i], liste[j]);
-      }
+      for (let j = i + 1; j < Math.min(i + 4, liste.length); j++) ekle(liste[i], liste[j]);
     }
   }
   return ciftler;
 })();
 
-export const karsilastirmaSlug = (a: Bolum, b: Bolum) =>
-  `${slugla(a.ad)}-vs-${slugla(b.ad)}`;
-
+export const karsilastirmaSlug = (a: Bolum, b: Bolum) => `${slugla(a.ad)}-vs-${slugla(b.ad)}`;
 export const karsilastirmaCoz = (slug: string) =>
   KARSILASTIRMALAR.find((c) => karsilastirmaSlug(c.a, c.b) === slug) ?? null;
 
-/** Bir bölümün yer aldığı diğer karşılaştırmalar. */
 export const bolumunKarsilastirmalari = (b: Bolum) =>
-  KARSILASTIRMALAR.filter((c) => c.a.ad === b.ad || c.b.ad === b.ad).slice(0, 5);
+  KARSILASTIRMALAR.filter((c) => c.a.ad === b.ad || c.b.ad === b.ad).slice(0, 6);
+
+export const benzerKarsilastirmalar = (a: Bolum, b: Bolum) =>
+  KARSILASTIRMALAR.filter((c) => !(c.a.ad === a.ad && c.b.ad === b.ad))
+    .sort((x, y) => {
+      const puan = (c: { a: Bolum; b: Bolum }) =>
+        c.a.ad === a.ad || c.b.ad === a.ad || c.a.ad === b.ad || c.b.ad === b.ad ? 0 : c.a.alan === a.alan ? 1 : 2;
+      return puan(x) - puan(y);
+    })
+    .slice(0, 7);

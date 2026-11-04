@@ -3,18 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BolumBasligi } from "@/components/arac/BolumBasligi";
 import { KisaCevap } from "@/components/arac/KisaCevap";
+import { EkmekKirintisi } from "@/components/EkmekKirintisi";
 import { JsonLd } from "@/components/JsonLd";
 import { VeriRozeti } from "@/components/VeriRozeti";
 import { BOLUM_KAYNAK, type Bolum } from "@/data/bolumler";
 import {
   KARSILASTIRMALAR,
+  benzerKarsilastirmalar,
   bolumNetleri,
   bolumSlug,
   karsilastirmaCoz,
   karsilastirmaSlug,
   netSlug,
 } from "@/data/programatik";
-import { kirintiYolu } from "@/lib/schema";
+import { makaleSchema, sayfaMetasi } from "@/lib/schema";
 
 export const revalidate = 21600;
 export const dynamicParams = false;
@@ -25,18 +27,21 @@ export function generateStaticParams() {
 
 const bicim = (n: number) => n.toLocaleString("tr-TR");
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+function karsilastirmaBasligiFormatla(a: string, b: string) {
+  const tam = `${a} mı ${b} mi? 2025 Karşılaştırma | Maraton`;
+  if (tam.length <= 60) return tam;
+  const orta = `${a} – ${b} Karşılaştırma | Maraton`;
+  return orta.length <= 60 ? orta : `${a} – ${b} | Maraton`;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = karsilastirmaCoz((await params).slug);
   if (!c) return {};
-  return {
-    title: `${c.a.ad} mı ${c.b.ad} mi? 2025 Karşılaştırma | Maraton`.slice(0, 60),
+  return sayfaMetasi({
+    title: karsilastirmaBasligiFormatla(c.a.ad, c.b.ad),
     description: `${c.a.ad} ve ${c.b.ad} arasındaki sıra ve net farkı, 2025 yerleştirme verisiyle. Hangisi kaç net istiyordu, aradaki fark ne kadar?`,
-    alternates: { canonical: `/karsilastir/${karsilastirmaSlug(c.a, c.b)}` },
-  };
+    yol: `/karsilastir/${karsilastirmaSlug(c.a, c.b)}`,
+  });
 }
 
 function Sutun({ b, vurgu }: { b: Bolum; vurgu: boolean }) {
@@ -64,11 +69,7 @@ function Sutun({ b, vurgu }: { b: Bolum; vurgu: boolean }) {
   );
 }
 
-export default async function KarsilastirmaSayfasi({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function KarsilastirmaSayfasi({ params }: { params: Promise<{ slug: string }> }) {
   const c = karsilastirmaCoz((await params).slug);
   if (!c) notFound();
 
@@ -78,31 +79,22 @@ export default async function KarsilastirmaSayfasi({
   const siraFarki = c.b.sonSira - c.a.sonSira;
   const kolayOlan = netFarki > 0 ? c.a : c.b;
   const zorOlan = netFarki > 0 ? c.b : c.a;
+  const benzerler = benzerKarsilastirmalar(c.a, c.b);
+  const yol = `/karsilastir/${karsilastirmaSlug(c.a, c.b)}`;
+  const kisaMetin = `2025 verisine göre ${zorOlan.ad} daha seçiciydi: ${zorOlan === c.b ? nb.kolay : na.kolay} net isterken ${kolayOlan.ad} ${kolayOlan === c.a ? na.kolay : nb.kolay} netle giriliyordu. Aradaki fark ${Math.abs(netFarki)} net, sıralamada ${bicim(Math.abs(siraFarki))} basamak. İkisi de ${c.a.alan} puan türünde, yani aynı testleri çözüyorsun; seçim sıralamana ve mesleğe göre.`;
 
   return (
     <>
-      <JsonLd
-        data={kirintiYolu([
-          { ad: "Ana sayfa", yol: "/" },
-          { ad: "Bölüm kaç net ister", yol: "/bolum-kac-net" },
-          { ad: `${c.a.ad} – ${c.b.ad}`, yol: `/karsilastir/${karsilastirmaSlug(c.a, c.b)}` },
-        ])}
-      />
+      <JsonLd data={makaleSchema(`${c.a.ad} mı, ${c.b.ad} mi?`, kisaMetin, yol)} />
 
       <section className="sinir max-w-[900px] py-12 sm:py-16">
-        <h1 className="text-[clamp(24px,4.2vw,40px)]">
-          {c.a.ad} mı, {c.b.ad} mi?
-        </h1>
+        <EkmekKirintisi parcalar={[{ ad: "Ana sayfa", yol: "/" }, { ad: "Karşılaştırmalar", yol: "/karsilastir" }, { ad: `${c.a.ad} – ${c.b.ad}`, yol }]} />
+        <h1 className="text-[clamp(24px,4.2vw,40px)]">{c.a.ad} mı, {c.b.ad} mi?</h1>
         <p className="mt-4 max-w-[640px] text-[16px] leading-relaxed text-[var(--text-secondary)]">
-          İki bölümün 2025 yerleştirmesindeki sıra bantları, net karşılıkları ve aradaki
-          gerçek fark.
+          İki bölümün 2025 yerleştirmesindeki sıra bantları, net karşılıkları ve aradaki gerçek fark.
         </p>
 
-        <div className="mt-9">
-          <KisaCevap
-            metin={`2025 verisine göre ${zorOlan.ad} daha seçiciydi: ${zorOlan === c.b ? nb.kolay : na.kolay} net isterken ${kolayOlan.ad} ${kolayOlan === c.a ? na.kolay : nb.kolay} netle giriliyordu. Aradaki fark ${Math.abs(netFarki)} net, sıralamada ${bicim(Math.abs(siraFarki))} basamak. İkisi de ${c.a.alan} puan türünde, yani aynı testleri çözüyorsun; seçim sıralamana ve mesleğe göre.`}
-          />
-        </div>
+        <div className="mt-9"><KisaCevap metin={kisaMetin} /></div>
 
         <BolumBasligi no="01" ad="Yan yana" />
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -111,27 +103,33 @@ export default async function KarsilastirmaSayfasi({
         </div>
 
         <div className="kart kart-vurgu mt-8 p-6">
-          <p className="text-[17px] font-semibold">
-            Aradaki {Math.abs(netFarki)} net ne kadar sürer?
-          </p>
+          <p className="text-[17px] font-semibold">Aradaki {Math.abs(netFarki)} net ne kadar sürer?</p>
           <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-            Düzenli çalışan bir öğrencide {Math.abs(netFarki)} netlik artış yaklaşık{" "}
-            {Math.max(Math.round(Math.abs(netFarki) / 2), 1)} ay sürer. Bu farkın hangi
-            dersten geleceğini hesaplayalım.
+            Düzenli çalışan bir öğrencide {Math.abs(netFarki)} netlik artış yaklaşık {Math.max(Math.round(Math.abs(netFarki) / 2), 1)} ay sürer. Bu farkın hangi dersten geleceğini hesaplayalım.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/hedef-net-rotasi?h=${Math.max(na.kolay, nb.kolay)}`}
-              className="btn btn-brand flex-1">
+            <Link href={`/hedef-net-rotasi?h=${Math.max(na.kolay, nb.kolay)}`} className="btn btn-brand flex-1">
               {Math.max(na.kolay, nb.kolay)} netin rotasını çıkar →
             </Link>
-            <Link href={`/net/${netSlug(Math.min(Math.max(Math.max(na.kolay, nb.kolay), 40), 115))}`}
-              className="btn btn-sessiz flex-1">
+            <Link href={`/net/${netSlug(Math.min(Math.max(Math.max(na.kolay, nb.kolay), 40), 115))}`} className="btn btn-sessiz flex-1">
               Bu net kaç sıralama?
             </Link>
           </div>
         </div>
 
-        <BolumBasligi no="02" ad="Kaynak" />
+        <BolumBasligi no="02" ad="Benzer sayfalar" />
+        <ul className="mt-6 flex flex-wrap gap-2.5">
+          {benzerler.map((x) => (
+            <li key={karsilastirmaSlug(x.a, x.b)}>
+              <Link href={`/karsilastir/${karsilastirmaSlug(x.a, x.b)}`} className="btn btn-sessiz px-4 py-2.5 text-[14px]">
+                {x.a.ad} mı {x.b.ad} mi?
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4"><Link href="/karsilastir" className="baglanti text-[14px]">Tüm bölüm karşılaştırmaları →</Link></p>
+
+        <BolumBasligi no="03" ad="Kaynak" />
         <div className="mt-2">
           <VeriRozeti anahtarlar={["bolum", "siralama"]} />
           <p className="mt-4 text-[13px] leading-relaxed text-[var(--text-muted)]">{BOLUM_KAYNAK}</p>

@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ARACLAR, POPULER } from "@/data/araclar";
+import { appStoreLink, kaynakTemizle } from "@/data/magaza";
 import { MarkaLogo } from "./MarkaLogo";
+import { olay } from "./Olcum";
 
 const MENU = [
   { href: "/araclar", ad: "Araçlar" },
@@ -18,6 +20,8 @@ export function Navbar() {
   const [acik, setAcik] = useState(false);
   const [kaydi, setKaydi] = useState(false);
   const yol = usePathname();
+  const kaynak = kaynakTemizle(yol);
+  const indirTikla = () => olay("magaza_tiklandi", { magaza: "ios", kaynak });
 
   useEffect(() => {
     const bak = () => setKaydi(window.scrollY > 24);
@@ -27,11 +31,13 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 pt-0 transition-[padding] duration-300 sm:data-[kaydi=true]:pt-3"
-      data-kaydi={kaydi}>
+    <header
+      className="sticky top-0 z-50 pt-0 transition-[padding] duration-300 sm:data-[kaydi=true]:pt-3"
+      data-kaydi={kaydi}
+    >
       <div className={`sinir transition-[max-width] duration-300 ${kaydi ? "sm:max-w-[1000px]" : ""}`}>
         <div
-          className={`flex h-16 items-center justify-between gap-6 px-4 transition-all duration-300 sm:px-6 ${
+          className={`flex h-16 items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 ${
             kaydi
               ? "border border-[var(--line)] bg-[var(--ink)]/85 shadow-[0_18px_44px_-28px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:rounded-2xl"
               : "border border-transparent border-b-[var(--line)] bg-[var(--ink)]/70 backdrop-blur-md"
@@ -39,34 +45,55 @@ export function Navbar() {
         >
           <Link href="/" className="flex min-h-11 items-center gap-2">
             <MarkaLogo oncelikli />
-            <span className="hidden text-[13px] text-[var(--text-muted)] sm:inline">
-              YKS rehberi
-            </span>
+            <span className="hidden text-[13px] text-[var(--text-muted)] lg:inline">YKS rehberi</span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Ana menü">
             {MENU.map((m) => (
-              <Link key={m.href} href={m.href}
+              <Link
+                key={m.href}
+                href={m.href}
                 className="nav-link inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-[15px] transition-colors hover:text-[var(--text)]"
                 data-etkin={yol.startsWith(m.href) ? "evet" : "hayir"}
-                style={{ color: yol.startsWith(m.href) ? "var(--text)" : "var(--text-secondary)" }}>
+                style={{ color: yol.startsWith(m.href) ? "var(--text)" : "var(--text-secondary)" }}
+              >
                 {m.ad}
               </Link>
             ))}
-            <Link href="/hedef-net-rotasi" className="btn btn-brand ml-3 px-5 py-2.5 text-[15px]">
+            <Link href="/hedef-net-rotasi" className="btn btn-sessiz ml-2 px-3.5 py-2 text-[14px]">
               Hedef rotası
             </Link>
+            <a
+              href={appStoreLink(kaynak)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={indirTikla}
+              className="btn btn-brand ml-1.5 px-3.5 py-2 text-[14px]"
+            >
+              Uygulamayı indir
+            </a>
           </nav>
 
-          <button
-            className="kucuk-btn flex min-h-11 items-center gap-2 rounded-lg border border-[var(--line)] px-3 py-2 text-[14px] md:hidden"
-            aria-expanded={acik}
-            aria-label={acik ? "Menüyü kapat" : "Menüyü aç"}
-            onClick={() => setAcik((a) => !a)}
-          >
-            {acik ? <X size={16} aria-hidden /> : <Menu size={16} aria-hidden />}
-            {acik ? "Kapat" : "Menü"}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <a
+              href={appStoreLink(kaynak)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={indirTikla}
+              className="btn btn-brand min-h-10 px-3 py-1.5 text-[13px]"
+            >
+              Uygulamayı indir
+            </a>
+            <button
+              className="kucuk-btn flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 py-1.5 text-[14px]"
+              aria-expanded={acik}
+              aria-label={acik ? "Menüyü kapat" : "Menüyü aç"}
+              onClick={() => setAcik((a) => !a)}
+            >
+              {acik ? <X size={16} aria-hidden /> : <Menu size={16} aria-hidden />}
+              {acik ? "Kapat" : "Menü"}
+            </button>
+          </div>
         </div>
 
         {acik ? (
@@ -102,8 +129,7 @@ export function Navbar() {
               ))}
             </div>
 
-            <Link href="/hedef-net-rotasi" onClick={() => setAcik(false)}
-              className="btn btn-brand mt-5 w-full">
+            <Link href="/hedef-net-rotasi" onClick={() => setAcik(false)} className="btn btn-brand mt-5 w-full">
               Hedef rotası
             </Link>
           </div>

@@ -2,17 +2,24 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { SSSListesi } from "@/components/icerik/SSSListesi";
 import { SSS } from "@/data/sss";
+import { kirintiYolu, sayfaMetasi } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sayfaMetasi({
   title: "YKS Sık Sorulan Sorular – 40 Soru 40 Cevap | Maraton",
   description:
     "TYT'de ortalama kaç net yapılıyor, 70 net iyi mi, OBP kaç puan getirir, kaç netle tıp kazanılır, barajı geçemezsem ne olur? Kırk sorunun cevabı.",
-  alternates: { canonical: "/sss" },
-};
+  yol: "/sss",
+});
 
 export default function SSSSayfasi() {
   return (
     <>
+      <JsonLd
+        data={kirintiYolu([
+          { ad: "Ana sayfa", yol: "/" },
+          { ad: "Sık sorulan sorular", yol: "/sss" },
+        ])}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

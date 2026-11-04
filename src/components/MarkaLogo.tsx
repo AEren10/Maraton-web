@@ -12,6 +12,7 @@ export function MarkaLogo({
       <Image
         src="/brand/maraton-mark-v2.png"
         alt=""
+        role="presentation"
         width={76}
         height={30}
         className={kompakt ? "h-[22px] w-auto" : "h-[26px] w-auto"}

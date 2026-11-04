@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MagazaRozetleri } from "../MagazaRozetleri";
 import { MarkaLogo } from "../MarkaLogo";
 
 const SATIRLAR = [
@@ -37,14 +38,12 @@ export function MaratonBolumu({ detayLinki = false }: { detayLinki?: boolean }) 
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-3">
+            <MagazaRozetleri kaynak={detayLinki ? "anasayfa" : "maraton"} />
             {detayLinki ? (
-              <Link href="/maraton" className="btn btn-brand min-h-11 px-5">
+              <Link href="/maraton" className="btn btn-sessiz min-h-12 px-5">
                 Uygulamayı tanı
               </Link>
             ) : null}
-            <span className="text-[13px] text-[var(--text-muted)]">
-              iOS ve Android yayını hazırlanıyor.
-            </span>
           </div>
         </div>
 

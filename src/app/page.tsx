@@ -4,19 +4,20 @@ import { AnaSayfaBolumleri } from "@/components/sections/AnaSayfaBolumleri";
 import { JsonLd } from "@/components/JsonLd";
 import { GeriSayimRozeti } from "@/components/GeriSayimRozeti";
 import { HeroIkonlari } from "@/components/HeroIkonlari";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 import { RotaSahnesi } from "@/components/grafik/RotaSahnesi";
 import { ARACLAR } from "@/data/araclar";
 import { kalanGun as hesapla, SINAV_YILI } from "@/lib/sinav";
-import { websitesi, yazilimUygulamasi } from "@/lib/schema";
+import { organizasyonSchema, sayfaMetasi, websitesi, yazilimUygulamasi } from "@/lib/schema";
 
 export const revalidate = 21600;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = sayfaMetasi({
   title: `YKS Net Hesaplama, Puan ve Sıralama Araçları ${SINAV_YILI} | Maraton`,
   description:
     "TYT ve AYT net hesaplama, puan tahmini, net–sıralama tablosu ve hedef net rotası. Kayıt yok, e-posta yok; hepsi tek sayfada biter.",
-  alternates: { canonical: "/" },
-};
+  yol: "/",
+});
 
 const ONE_CIKAN = ["tyt-net-hesaplama", "hedef-net-rotasi", "tercih-robotu"];
 
@@ -26,6 +27,7 @@ export default function AnaSayfa() {
 
   return (
     <>
+      <JsonLd data={organizasyonSchema} />
       <JsonLd data={websitesi} />
       <JsonLd data={yazilimUygulamasi} />
 
@@ -33,13 +35,13 @@ export default function AnaSayfa() {
         <HeroIkonlari />
         <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
           <div className="max-w-[720px]">
-          <h1 className="text-[clamp(26px,4.4vw,44px)]">
-            Netini hesapla, sıranı gör, neyi çalışacağını bul.
-          </h1>
-          <p className="metin mt-4 max-w-[680px] text-[16px]">
-            On araç ve bir rehber. Hepsi aynı soruyu farklı yerinden tutuyor: bu netlerle
-            nereye gidiyorsun ve nereden net kazanırsın.
-          </p>
+            <h1 className="text-[clamp(26px,4.4vw,44px)]">
+              Netini hesapla, sıranı gör, neyi çalışacağını bul.
+            </h1>
+            <p className="metin mt-4 max-w-[680px] text-[16px]">
+              On araç ve bir rehber. Hepsi aynı soruyu farklı yerinden tutuyor: bu netlerle
+              nereye gidiyorsun ve nereden net kazanırsın.
+            </p>
           </div>
           <GeriSayimRozeti kalanGun={kalanGun} />
         </div>
@@ -63,6 +65,10 @@ export default function AnaSayfa() {
           <span className="text-[13px] text-[var(--text-muted)]">
             E-posta yok, kayıt yok. Sayılar tarayıcından çıkmıyor.
           </span>
+        </div>
+
+        <div className="mt-5">
+          <MagazaRozetleri kaynak="anasayfa" />
         </div>
       </section>
 

@@ -1,0 +1,40 @@
+# Maraton
+
+> Maraton (maratonapp.com); YKS (TYT, AYT, YDT) adayları için ders bazlı net hesaplama, OBP ve puan tahmini, 2025 yerleştirme verilerine dayalı net-sıralama tabloları, bölüm net eşikleri ve hedef net rotası sunan ücretsiz eğitim platformudur.
+
+## Hesaplama Araçları
+
+- [TYT Net Hesaplama](https://maratonapp.com/tyt-net-hesaplama): Türkçe (40), Matematik (40), Sosyal (20) ve Fen (20) ders bazlı net hesaplama ve 2025 Türkiye ortalamalarıyla karşılaştırma.
+- [AYT Net Hesaplama](https://maratonapp.com/ayt-net-hesaplama): Sayısal, Eşit Ağırlık ve Sözel alanlarına göre 80 soruluk AYT net hesaplama.
+- [YDT Net Hesaplama](https://maratonapp.com/ydt-net-hesaplama): 80 soruluk Yabancı Dil Testi net hesaplama.
+- [TYT Puan Hesaplama](https://maratonapp.com/tyt-puan-hesaplama): OBP katkısı ve baraj durumu dahil yaklaşık TYT puan tahmini.
+- [OBP Hesaplama](https://maratonapp.com/obp-hesaplama): Diploma notuna göre Ortaöğretim Başarı Puanı (diploma notu × 5 × 0,12) ve kırık OBP hesabı.
+- [Hedef Net Rotası](https://maratonapp.com/hedef-net-rotasi): Mevcut netlerden hedef nete ulaşmak için gereken ders bazlı net artış planı.
+- [Tercih Robotu](https://maratonapp.com/tercih-robotu): TYT ve AYT netlerine göre 2025 devlet üniversitesi taban sıralamalarıyla girilebilen bölümler.
+- [Net – Sıralama Tablosu](https://maratonapp.com/net-siralama-tablosu): TYT (%40) ve AYT (%60) net dağılımına göre yaklaşık başarı sırası simülasyonu.
+- [Bölüm Kaç Net İster](https://maratonapp.com/bolum-kac-net): Tıp, Hukuk, Bilgisayar Mühendisliği, Diş Hekimliği, Psikoloji ve diğer bölümler için 2025 taban ve tavan net karşılıkları.
+- [Bu Tempoyla Kaç Net](https://maratonapp.com/bu-tempoyla-kac-net): Son üç deneme netine göre sınav günü net projeksiyonu.
+- [Deneme Ortalaması Hesaplama](https://maratonapp.com/deneme-ortalamasi): Deneme netlerinin ortalaması ve dalgalanma aralığı.
+- [YKS 2027'ye Kaç Gün Kaldı](https://maratonapp.com/yks-kac-gun-kaldi): YKS 2027 geri sayımı ve aylık/haftalık gereken net artışı.
+
+## Rehber, Takvim ve Veri Kaynakları
+
+- [YKS Rehberi – 40 Başlık](https://maratonapp.com/rehber): Sınav kuralları, test yapısı, OBP, çalışma düzeni ve tercih dönemi rehberi.
+- [YKS Sık Sorulan Sorular](https://maratonapp.com/sss): YKS hazırlığı, net ortalamaları ve sıralama hesaplamaları hakkında 40 soru ve cevap.
+- [YKS 2027 Takvimi](https://maratonapp.com/yks-2027-takvimi): Başvuru, sınav, sonuç ve tercih dönemleri.
+- [Veri Kaynakları](https://maratonapp.com/veriler): ÖSYM kılavuzu, 2025-YKS değerlendirme raporu ve yerleştirme verilerinin metodolojisi.
+- [Maraton Mobil Uygulaması](https://maratonapp.com/maraton): iOS ve Android için günlük çalışma rotası, deneme takibi ve yanlış defteri uygulaması.
+
+## Temel YKS Kuralları ve Verileri
+
+- Net formülü: `Net = Doğru − (Yanlış ÷ 4)`.
+- Yerleştirme puanı ağırlığı: Ham puanın %40'ı TYT'den (120 soru, 165 dakika), %60'ı AYT/YDT'den (80 soru, 180/120 dakika) gelir.
+- OBP katkısı: `Diploma Notu × 5 × 0,12` (en yüksek +60 puan; bir önceki yıl bir programa yerleşen adaylarda katsayı 0,06'ya düşer).
+- 2025-YKS Türkiye TYT ortalamaları (ÖSYM): Türkçe 40 soruda 21,70 net; Sosyal 20 soruda 9,73 net; Matematik 40 soruda 6,65 net; Fen 20 soruda 4,61 net (Toplam ~42,69 net).
+
+## Optional
+
+- [Tüm Araçlar](https://maratonapp.com/araclar): 12 YKS hesaplama aracının tam listesi.
+- [Gizlilik Politikası](https://maratonapp.com/privacy): Maraton mobil uygulaması gizlilik politikası.
+- [Kullanım Koşulları](https://maratonapp.com/terms): Hizmet kullanım koşulları.
+- [Destek](https://maratonapp.com/support): İletişim ve destek (destekmaraton@gmail.com).

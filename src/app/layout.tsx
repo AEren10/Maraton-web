@@ -3,6 +3,7 @@ import { Olcum } from "@/components/Olcum";
 import { SiteAlt } from "@/components/SiteAlt";
 import { Navbar } from "@/components/Navbar";
 import { SayfaGecisi } from "@/components/SayfaGecisi";
+import { APP_STORE_ID } from "@/data/magaza";
 import { archivo, bricolage, unbounded } from "./fonts";
 import "./globals.css";
 
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   description:
     "Hedef netini gir, mevcut netlerini yaz; hangi dersten kaç net kazanman gerektiğini ders ders gör. Kayıt yok, e-posta yok.",
   applicationName: "Maraton",
+  itunes: {
+    appId: APP_STORE_ID,
+  },
   openGraph: {
     type: "website",
     locale: "tr_TR",

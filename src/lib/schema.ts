@@ -1,13 +1,59 @@
+import type { Metadata } from "next";
+import { APP_STORE_URL } from "@/data/magaza";
+
 const SITE = "https://maratonapp.com";
+const VARSAYILAN_TARIH = "2026-11-04";
+
+export const sayfaMetasi = ({
+  title,
+  description,
+  yol,
+}: {
+  title: string;
+  description: string;
+  yol: string;
+}): Metadata => {
+  const tamUrl = yol === "/" ? SITE : `${SITE}${yol}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: yol },
+    openGraph: {
+      type: "website",
+      locale: "tr_TR",
+      siteName: "Maraton",
+      title,
+      description,
+      url: tamUrl,
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+};
 
 export const ORGANIZASYON = {
   "@type": "Organization",
   "@id": `${SITE}/#organizasyon`,
   name: "Maraton",
   url: SITE,
-  logo: { "@type": "ImageObject", url: `${SITE}/brand/maraton-icon-v2.png` },
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE}/brand/maraton-icon-v2.png`,
+    width: 1024,
+    height: 1024,
+  },
   description:
     "YKS hazırlığı için net hesaplama, puan tahmini ve hedef net rotası araçları.",
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "destekmaraton@gmail.com",
+    contactType: "customer support",
+    availableLanguage: ["Turkish"],
+  },
+};
+
+export const organizasyonSchema = {
+  "@context": "https://schema.org",
+  ...ORGANIZASYON,
 };
 
 export const kirintiYolu = (parcalar: { ad: string; yol: string }[]) => ({
@@ -17,7 +63,7 @@ export const kirintiYolu = (parcalar: { ad: string; yol: string }[]) => ({
     "@type": "ListItem",
     position: i + 1,
     name: p.ad,
-    item: `${SITE}${p.yol}`,
+    item: p.yol === "/" ? SITE : `${SITE}${p.yol}`,
   })),
 });
 
@@ -27,9 +73,11 @@ export const yazilimUygulamasi = {
   "@id": `${SITE}/maraton#uygulama`,
   name: "Maraton",
   url: `${SITE}/maraton`,
+  installUrl: APP_STORE_URL,
   applicationCategory: "EducationalApplication",
   operatingSystem: "iOS, Android",
   inLanguage: "tr-TR",
+  isAccessibleForFree: true,
   publisher: ORGANIZASYON,
   description:
     "YKS öğrencileri için günlük çalışma rotası, TYT ve AYT deneme takibi, net grafiği, yanlış defteri ve ders ders analiz.",
@@ -43,22 +91,47 @@ export const yazilimUygulamasi = {
   image: `${SITE}/brand/maraton-icon-v2.png`,
 };
 
-export const nasilYapilir = (
+export const webAraci = (
   ad: string,
   aciklama: string,
-  adimlar: { ad: string; metin: string }[]
+  yol: string,
+  ozellikler?: string[]
 ) => ({
   "@context": "https://schema.org",
-  "@type": "HowTo",
+  "@type": "WebApplication",
+  "@id": `${SITE}${yol}#arac`,
   name: ad,
+  url: `${SITE}${yol}`,
   description: aciklama,
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "All",
+  browserRequirements: "Requires JavaScript",
   inLanguage: "tr-TR",
-  step: adimlar.map((a, i) => ({
-    "@type": "HowToStep",
-    position: i + 1,
-    name: a.ad,
-    text: a.metin,
-  })),
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
+  publisher: ORGANIZASYON,
+  ...(ozellikler && ozellikler.length > 0 ? { featureList: ozellikler } : {}),
+});
+
+export const makaleSchema = (
+  baslik: string,
+  aciklama: string,
+  yol: string,
+  tarih: string = VARSAYILAN_TARIH
+) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${SITE}${yol}#makale`,
+  headline: baslik,
+  description: aciklama,
+  url: `${SITE}${yol}`,
+  mainEntityOfPage: `${SITE}${yol}`,
+  inLanguage: "tr-TR",
+  datePublished: tarih,
+  dateModified: tarih,
+  author: ORGANIZASYON,
+  publisher: ORGANIZASYON,
+  image: `${SITE}/opengraph-image`,
 });
 
 export const websitesi = {

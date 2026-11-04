@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BolumBasligi } from "@/components/arac/BolumBasligi";
 import { KisaCevap } from "@/components/arac/KisaCevap";
-import { BeklemeListesi } from "@/components/BeklemeListesi";
 import { GeriSayim } from "@/components/araclar/GeriSayim";
 import { JsonLd } from "@/components/JsonLd";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
+import { aracCagrisi } from "@/data/magaza";
 import { TAKVIM, TAKVIM_DURUMU } from "@/data/takvim";
 import { kalanGun as hesapla, SINAV_TARIHI, SINAV_YILI } from "@/lib/sinav";
-import { kirintiYolu } from "@/lib/schema";
+import { kirintiYolu, makaleSchema, sayfaMetasi } from "@/lib/schema";
 
 export const revalidate = 21600;
 
-export const metadata: Metadata = {
-  title: `YKS ${SINAV_YILI} Takvimi – Başvuru ve Sınav Tarihleri | Maraton`.slice(0, 60),
+export const metadata: Metadata = sayfaMetasi({
+  title: `YKS ${SINAV_YILI} Takvimi – Başvuru ve Sınav Tarihleri | Maraton`,
   description: `YKS ${SINAV_YILI} başvuru, sınav, sonuç ve tercih tarihleri. Takvim açıklanmadan önce geçen yılın dönemleri ve kalan gün sayısı.`,
-  alternates: { canonical: "/yks-2027-takvimi" },
-};
+  yol: "/yks-2027-takvimi",
+});
 
 export default function TakvimSayfasi() {
   const gun = hesapla();
@@ -24,6 +25,7 @@ export default function TakvimSayfasi() {
     month: "long",
     year: "numeric",
   });
+  const kisaMetin = `ÖSYM ${SINAV_YILI} sınav takvimini henüz yayımlamadı. Son yıllarda YKS haziran ayının üçüncü hafta sonuna denk geldi; sitedeki geri sayım ${tahminiTarih} tahminine göre çalışıyor ve şu an ${gun} gün kaldı. Takvim açıklandığında birkaç günlük kayma olabilir, bu çalışma planını değiştirmez. Değişmeyecek olan sıralama: şubatta başvuru, haziranda sınav, temmuzda sonuç ve tercih.`;
 
   return (
     <>
@@ -33,6 +35,9 @@ export default function TakvimSayfasi() {
           { ad: `YKS ${SINAV_YILI} takvimi`, yol: "/yks-2027-takvimi" },
         ])}
       />
+      <JsonLd
+        data={makaleSchema(`YKS ${SINAV_YILI} takvimi`, kisaMetin, "/yks-2027-takvimi")}
+      />
 
       <section className="sinir max-w-[900px] py-12 sm:py-16">
         <h1 className="text-[clamp(28px,5vw,44px)]">YKS {SINAV_YILI} takvimi</h1>
@@ -40,16 +45,16 @@ export default function TakvimSayfasi() {
           Başvurudan tercihe kadar bütün dönemler. Takvim açıklandığında bu sayfa
           güncellenecek.
         </p>
-        <p className="etiket mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5"
-          style={{ borderColor: "var(--line)" }}>
+        <p
+          className="etiket mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5"
+          style={{ borderColor: "var(--line)" }}
+        >
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--warn)]" aria-hidden />
           {TAKVIM_DURUMU}
         </p>
 
         <div className="mt-9">
-          <KisaCevap
-            metin={`ÖSYM ${SINAV_YILI} sınav takvimini henüz yayımlamadı. Son yıllarda YKS haziran ayının üçüncü hafta sonuna denk geldi; sitedeki geri sayım ${tahminiTarih} tahminine göre çalışıyor ve şu an ${gun} gün kaldı. Takvim açıklandığında birkaç günlük kayma olabilir, bu çalışma planını değiştirmez. Değişmeyecek olan sıralama: şubatta başvuru, haziranda sınav, temmuzda sonuç ve tercih.`}
-          />
+          <KisaCevap metin={kisaMetin} />
         </div>
 
         <BolumBasligi no="01" ad="Dönemler" />
@@ -79,14 +84,9 @@ export default function TakvimSayfasi() {
         <BolumBasligi no="02" ad="Kalan süre" />
         <div className="mt-6 max-w-[640px]">
           <GeriSayim kalanGun={gun} />
-        </div>
-
-        <BolumBasligi no="03" ad="Takvim açıklanınca" />
-        <div className="mt-2 max-w-[760px]">
-          <BeklemeListesi
-            kaynak="takvim"
-            baslik="Tarihler açıklanınca haber verelim mi?"
-            metin="ÖSYM başvuru ve sınav takvimini yayımladığında tek satırlık bir e-posta gönderiyoruz. Başvuruyu kaçırmak sınavı kaçırmak demek."
+          <MagazaRozetleri
+            kaynak="yks-2027-takvimi"
+            metin={aracCagrisi("yks-kac-gun-kaldi")}
           />
           <p className="mt-6 text-[15px] text-[var(--text-secondary)]">
             Bu arada{" "}

@@ -14,48 +14,51 @@ import {
 const SITE = "https://maratonapp.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // İçerik gerçekten değiştiğinde elle güncelle; her derlemede değişmesi zayıf bir sinyal.
-  const guncelleme = new Date("2026-09-04");
-  const yasalGuncelleme = new Date("2026-09-30");
+  const bugun = new Date();
   return [
-    { url: SITE, lastModified: guncelleme, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE}/araclar`, lastModified: guncelleme, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/rehber`, lastModified: guncelleme, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE}/yks-2027-takvimi`, lastModified: guncelleme, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE}/veriler`, lastModified: guncelleme, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE}/sss`, lastModified: guncelleme, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE}/maraton`, lastModified: guncelleme, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE}/privacy`, lastModified: yasalGuncelleme, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE}/terms`, lastModified: yasalGuncelleme, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE}/support`, lastModified: yasalGuncelleme, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${SITE}/delete-account`, lastModified: yasalGuncelleme, changeFrequency: "yearly", priority: 0.4 },
+    { url: SITE, lastModified: bugun, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE}/araclar`, lastModified: bugun, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/bolum`, lastModified: bugun, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/net`, lastModified: bugun, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/net-rotasi`, lastModified: bugun, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/karsilastir`, lastModified: bugun, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/rehber`, lastModified: bugun, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/yks-2027-takvimi`, lastModified: bugun, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/veriler`, lastModified: bugun, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE}/sss`, lastModified: bugun, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/maraton`, lastModified: bugun, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE}/gizlilik`, lastModified: bugun, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE}/privacy`, lastModified: bugun, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE}/terms`, lastModified: bugun, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE}/support`, lastModified: bugun, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${SITE}/delete-account`, lastModified: bugun, changeFrequency: "yearly", priority: 0.4 },
     ...ARACLAR.map((a) => ({
       url: `${SITE}/${a.slug}`,
-      lastModified: guncelleme,
+      lastModified: bugun,
       changeFrequency: "weekly" as const,
       priority: a.tur === "rota" ? 0.9 : 0.7,
     })),
     ...BOLUMLER.map((b) => ({
       url: `${SITE}/bolum/${bolumSlug(b)}`,
-      lastModified: guncelleme,
+      lastModified: bugun,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     ...NETLER.map((n) => ({
       url: `${SITE}/net/${netSlug(n)}`,
-      lastModified: guncelleme,
+      lastModified: bugun,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     ...ROTALAR.map((r) => ({
       url: `${SITE}/net-rotasi/${rotaSlug(r.bas, r.son)}`,
-      lastModified: guncelleme,
+      lastModified: bugun,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
     ...KARSILASTIRMALAR.map((c) => ({
       url: `${SITE}/karsilastir/${karsilastirmaSlug(c.a, c.b)}`,
-      lastModified: guncelleme,
+      lastModified: bugun,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),

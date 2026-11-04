@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { ARACLAR } from "@/data/araclar";
+import { MagazaRozetleri } from "./MagazaRozetleri";
 import { MarkaLogo } from "./MarkaLogo";
 
 export function SiteAlt() {
   return (
     <footer className="border-t border-[var(--line)]">
       <div className="sinir py-12">
-        <Link href="/" className="mb-8 inline-flex min-h-11 items-center">
-          <MarkaLogo kompakt />
-        </Link>
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="inline-flex min-h-11 items-center">
+            <MarkaLogo kompakt />
+          </Link>
+          <MagazaRozetleri />
+        </div>
 
         <nav aria-label="Araçlar">
           <p className="etiket">Araçlar</p>
@@ -26,7 +30,29 @@ export function SiteAlt() {
           </ul>
         </nav>
 
-        <ul className="mt-8 flex flex-wrap gap-x-6 border-t border-[var(--line-soft)] pt-4">
+        <nav aria-label="Dizinler" className="mt-8 border-t border-[var(--line-soft)] pt-4">
+          <p className="etiket">Dizinler</p>
+          <ul className="mt-2 flex flex-wrap gap-x-6">
+            {[
+              ["/araclar", "Tüm araçlar"],
+              ["/bolum", "Bölümler kaç net ister"],
+              ["/net", "Kaç net kaç sıralama"],
+              ["/net-rotasi", "Hedef net rotaları"],
+              ["/karsilastir", "Bölüm karşılaştırmaları"],
+            ].map(([href, ad]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="liste-baglanti min-h-11 text-[14px] text-[var(--text-secondary)] hover:text-[var(--text)]"
+                >
+                  {ad}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ul className="mt-6 flex flex-wrap gap-x-6 border-t border-[var(--line-soft)] pt-4">
           {[
             ["/yks-2027-takvimi", "YKS 2027 takvimi"],
             ["/rehber", "Rehber"],
@@ -49,7 +75,7 @@ export function SiteAlt() {
         </ul>
 
         <address className="mt-6 not-italic text-[14px] text-[var(--text-muted)]">
-          Destek: {" "}
+          Destek:{" "}
           <a
             href="mailto:destekmaraton@gmail.com"
             className="baglanti inline-flex min-h-11 items-center"
