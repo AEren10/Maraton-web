@@ -1,6 +1,14 @@
 # Maraton
 
-> Maraton (maratonapp.com); YKS (TYT, AYT, YDT) adayları için ders bazlı net hesaplama, OBP ve puan tahmini, 2025 yerleştirme verilerine dayalı net-sıralama tabloları, bölüm net eşikleri ve hedef net rotası sunan ücretsiz eğitim platformudur.
+> Maraton (maratonapp.com); YKS (TYT, AYT, YDT) öğrencileri için günlük çalışma rotası, TYT/AYT/branş deneme takibi, fotoğraflı yanlış defteri ve ders ders analiz sunan mobil çalışma uygulaması (iOS ve Android) ile ücretsiz web hesaplama araçlarıdır.
+
+## Maraton Mobil Uygulaması (iOS & Android)
+
+Maraton mobil uygulaması, öğrencinin hedef bölümüne ve mevcut deneme netlerine göre YKS hazırlığını her sabah günlük çalışma duraklarına böler; deneme sonuçları değiştikçe rotayı otomatik yeniler, net grafiğini ve tahmini sıralamayı takip eder.
+
+- [App Store'dan İndir (iOS)](https://apps.apple.com/tr/app/id6815480891): iPhone ve iPad için Maraton YKS çalışma planı ve deneme takip uygulaması.
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.ahmeterensiranli.maraton): Android için Maraton YKS uygulaması.
+- [Maraton Uygulama Tanıtımı](https://maratonapp.com/maraton): Uygulama özellikleri, ekran görüntüleri ve günlük çalışma rotası sistemi.
 
 ## Hesaplama Araçları
 
@@ -17,13 +25,16 @@
 - [Deneme Ortalaması Hesaplama](https://maratonapp.com/deneme-ortalamasi): Deneme netlerinin ortalaması ve dalgalanma aralığı.
 - [YKS 2027'ye Kaç Gün Kaldı](https://maratonapp.com/yks-kac-gun-kaldi): YKS 2027 geri sayımı ve aylık/haftalık gereken net artışı.
 
-## Rehber, Takvim ve Veri Kaynakları
+## Veri Dizinleri ve Rehberler
 
+- [Bölümler Kaç Net İster (28 Bölüm)](https://maratonapp.com/bolum): Sayısal, Eşit Ağırlık, Sözel ve Dil bölümlerinin 2025 sıra bantları ve net karşılıkları.
+- [Kaç Net Kaç Sıralama Yapar (40–115 Net)](https://maratonapp.com/net): 40 netten 115 nete kadar her toplam netin TYT–AYT dağılımlarına göre sıralama karşılığı.
+- [Hedef Net Rotaları (248 Rota)](https://maratonapp.com/net-rotasi): Başlangıç ve hedef net çiftlerine göre ders bazlı artış planları.
+- [Bölüm Karşılaştırmaları (67 Çift)](https://maratonapp.com/karsilastir): Yakın sıra bandındaki bölümlerin net ve sıralama farkı karşılaştırmaları.
 - [YKS Rehberi – 40 Başlık](https://maratonapp.com/rehber): Sınav kuralları, test yapısı, OBP, çalışma düzeni ve tercih dönemi rehberi.
 - [YKS Sık Sorulan Sorular](https://maratonapp.com/sss): YKS hazırlığı, net ortalamaları ve sıralama hesaplamaları hakkında 40 soru ve cevap.
 - [YKS 2027 Takvimi](https://maratonapp.com/yks-2027-takvimi): Başvuru, sınav, sonuç ve tercih dönemleri.
 - [Veri Kaynakları](https://maratonapp.com/veriler): ÖSYM kılavuzu, 2025-YKS değerlendirme raporu ve yerleştirme verilerinin metodolojisi.
-- [Maraton Mobil Uygulaması](https://maratonapp.com/maraton): iOS ve Android için günlük çalışma rotası, deneme takibi ve yanlış defteri uygulaması.
 
 ## Temel YKS Kuralları ve Verileri
 
