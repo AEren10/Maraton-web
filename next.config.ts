@@ -16,7 +16,14 @@ const nextConfig: NextConfig = {
   // Depo dışındaki package-lock.json'ı köke saymasın diye.
   turbopack: { root: process.cwd() },
   async headers() {
-    return [{ source: "/:yol*", headers: GUVENLIK }];
+    return [
+      { source: "/:yol*", headers: GUVENLIK },
+      // Uygulama bağlantıları: Apple dosyası uzantısız, JSON olarak sunulmalı.
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+    ];
   },
 };
 

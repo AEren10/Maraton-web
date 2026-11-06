@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["83Z6KTQA66.com.ahmeterensiranli.maraton"],
+        "components": [
+          { "/": "/group/*" },
+          { "/": "/referral/*" },
+          { "/": "/friend/*" }
+        ]
+      }
+    ]
+  }
+}

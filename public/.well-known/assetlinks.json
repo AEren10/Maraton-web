@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ahmeterensiranli.maraton",
+      "sha256_cert_fingerprints": [
+        "31:6B:18:CD:0D:A9:26:9C:F6:32:86:97:35:4C:B8:ED:FD:F7:BC:C7:32:5D:4B:14:80:8C:A9:4C:C8:8F:83:BF"
+      ]
+    }
+  }
+]
