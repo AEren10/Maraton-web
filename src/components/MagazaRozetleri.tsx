@@ -19,7 +19,7 @@ function AppleIkon() {
 
 function PlayIkon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" className="shrink-0">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className="shrink-0">
       <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.525.228-1.006.61-1.34z" />
       <path fill="#34A853" d="M17.218 8.575L13.793 12 3.61 1.814c.43-.374 1.057-.46 1.635-.13l11.973 6.89z" />
       <path fill="#FBBC04" d="M20.665 10.558c.89.512.89 1.797 0 2.31l-3.447 1.983L13.793 12l3.425-3.425 3.447 1.983z" />
@@ -27,6 +27,9 @@ function PlayIkon() {
     </svg>
   );
 }
+
+const ROZET_SINIFI =
+  "ic-kart kart-hover inline-flex min-h-[58px] items-center gap-3.5 rounded-[16px] border border-[var(--line)] px-5 py-3 text-left text-[var(--text)] transition-colors hover:border-[var(--brand)] sm:min-h-[64px] sm:px-6 sm:py-3.5";
 
 export function MagazaRozetleri({
   kaynak,
@@ -46,7 +49,7 @@ export function MagazaRozetleri({
         rel="noopener noreferrer"
         onClick={() => olay("magaza_tiklandi", { magaza: "ios", kaynak: slug })}
         aria-label="App Store'dan İndirin"
-        className="ic-kart kart-hover inline-flex min-h-[58px] items-center gap-3.5 rounded-[16px] border border-[var(--line)] px-5 py-3 text-left text-[var(--text)] transition-colors hover:border-[var(--brand)] sm:min-h-[64px] sm:px-6 sm:py-3.5"
+        className={ROZET_SINIFI}
       >
         <AppleIkon />
         <span className="flex flex-col leading-none">
@@ -66,7 +69,7 @@ export function MagazaRozetleri({
           rel="noopener noreferrer"
           onClick={() => olay("magaza_tiklandi", { magaza: "android", kaynak: slug })}
           aria-label="Google Play'den İndirin"
-          className="ic-kart kart-hover inline-flex min-h-[58px] items-center gap-3.5 rounded-[16px] border border-[var(--line)] px-5 py-3 text-left text-[var(--text)] transition-colors hover:border-[var(--brand)] sm:min-h-[64px] sm:px-6 sm:py-3.5"
+          className={ROZET_SINIFI}
         >
           <PlayIkon />
           <span className="flex flex-col leading-none">
@@ -78,22 +81,7 @@ export function MagazaRozetleri({
             </span>
           </span>
         </a>
-      ) : (
-        <span
-          aria-disabled="true"
-          className="ic-kart inline-flex min-h-[58px] cursor-not-allowed select-none items-center gap-3.5 rounded-[16px] border border-[var(--line)] px-5 py-3 text-left opacity-75 sm:min-h-[64px] sm:px-6 sm:py-3.5"
-        >
-          <PlayIkon />
-          <span className="flex flex-col leading-none">
-            <span className="text-[12px] tracking-[0.02em] text-[var(--text-muted)]">
-              Android
-            </span>
-            <span className="mt-1.5 text-[16px] font-medium text-[var(--text-secondary)] sm:text-[17px]">
-              Google Play&apos;de yakında
-            </span>
-          </span>
-        </span>
-      )}
+      ) : null}
     </div>
   );
 
