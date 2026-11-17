@@ -23,7 +23,7 @@ export default function TermsPage() {
       <YasalSayfa
         baslik="Maraton Kullanım Koşulları"
         aciklama="Bu koşullar, eğitim ve çalışma takibi için sunulan Maraton mobil uygulamasının kullanımına ilişkin temel kuralları açıklar."
-        guncelleme="11 Ekim 2026"
+        guncelleme="17 Kasım 2026"
       >
         <YasalBolum baslik="Hizmetin kapsamı">
           <p>
@@ -59,6 +59,48 @@ export default function TermsPage() {
             Maraton markası, tasarımı ve yazılımı ilgili hak sahiplerine aittir.
             Hizmet; bakım, güvenlik çalışmaları ve güncellemeler nedeniyle zaman
             içinde değişebilir veya geçici olarak kullanılamayabilir.
+          </p>
+        </YasalBolum>
+
+        <YasalBolum baslik="Maraton+ ve ödemeler">
+          <p>
+            Maraton ücretsiz kullanılır. Maraton+ isteğe bağlı ücretli bir
+            pakettir; ücretsiz sürümün sınırlarını kaldırır ve ek analizler sunar.
+            Yeni hesaplarda ilk 14 gün (Nisan–Haziran aylarında açılan hesaplarda
+            7 gün) tüm özellikler açıktır. Bu dönem için ödeme bilgisi istenmez ve
+            dönem bitince otomatik ücret alınmaz.
+          </p>
+          <p>
+            Satın alımlar App Store veya Google Play hesabınız üzerinden yapılır ve
+            ücret bu hesaptan tahsil edilir. Güncel fiyat, satın almadan önce
+            uygulamada gösterilir; fiyatlar zaman içinde değişebilir, ancak
+            değişiklik satın aldığınız dönemi etkilemez.
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--text-secondary)] marker:text-[var(--brand)]">
+            <li>
+              <strong className="text-[var(--text)]">Aylık Maraton+:</strong> otomatik
+              yenilenen aylık aboneliktir. Dönem bitiminden en az 24 saat önce iptal
+              edilmezse her ay aynı hesaptan yenilenir. İptal, App Store veya Google
+              Play abonelik ayarlarından yapılır; iptal sonrasında erişim ödenen
+              dönemin sonuna kadar sürer.
+            </li>
+            <li>
+              <strong className="text-[var(--text)]">Sınava kadar Maraton+:</strong> tek
+              ödemedir, otomatik yenilenmez. YKS 2027 paketi 30 Haziran 2027&apos;de
+              sona erer.
+            </li>
+            <li>
+              <strong className="text-[var(--text)]">12 ay Maraton+:</strong> tek
+              ödemedir, otomatik yenilenmez; satın alma tarihinden itibaren 12 ay
+              sürer.
+            </li>
+          </ul>
+          <p>
+            İade talepleri Apple veya Google&apos;ın iade politikalarına göre ilgili
+            mağaza üzerinden yapılır. Satın alımlarınızı başka bir cihazda
+            uygulamadaki &quot;Satın alımları geri yükle&quot; seçeneğiyle geri
+            yükleyebilirsiniz. Maraton+ sona erdiğinde kayıtlarınız silinmez;
+            ücretsiz sürümün sınırları yeniden geçerli olur.
           </p>
         </YasalBolum>
 

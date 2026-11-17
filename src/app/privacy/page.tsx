@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <YasalSayfa
         baslik="Maraton Gizlilik Politikası"
         aciklama="Bu politika, Maraton mobil uygulamasının ilk sürümünde hangi bilgileri neden işlediğimizi ve verileriniz üzerindeki haklarınızı açıklar."
-        guncelleme="30 Eylül 2026"
+        guncelleme="17 Kasım 2026"
       >
         <YasalBolum baslik="İletişim">
           <p>
@@ -52,6 +52,12 @@ export default function PrivacyPage() {
             Uygulama güvenliği, hata giderme ve performans takibi için uygulama
             sürümü, cihaz bilgileri ve teknik hata bilgileri işlenebilir.
           </p>
+          <p>
+            Maraton+ satın alırsanız satın aldığınız paket, satın alma ve bitiş
+            tarihi ile mağaza işlem kimliği hesabınızla ilişkilendirilerek işlenir.
+            Kart veya banka bilgileriniz bize ulaşmaz; ödeme App Store veya Google
+            Play tarafından alınır.
+          </p>
         </YasalBolum>
 
         <YasalBolum baslik="Bilgileri neden kullanıyoruz?">
@@ -73,7 +79,8 @@ export default function PrivacyPage() {
             <li><strong className="text-[var(--text)]">Supabase:</strong> hesap, veritabanı ve dosya saklama</li>
             <li><strong className="text-[var(--text)]">Sentry:</strong> hata ve performans takibi</li>
             <li><strong className="text-[var(--text)]">Expo/EAS:</strong> uygulama altyapısı, güncelleme ve bildirim</li>
-            <li><strong className="text-[var(--text)]">Apple ve Google:</strong> giriş, bildirim ve mağaza hizmetleri</li>
+            <li><strong className="text-[var(--text)]">Apple ve Google:</strong> giriş, bildirim, mağaza ve ödeme hizmetleri</li>
+            <li><strong className="text-[var(--text)]">RevenueCat:</strong> Maraton+ satın alımlarının doğrulanması ve abonelik durumunun takibi</li>
           </ul>
           <p>Verileriniz reklam amacıyla satılmaz.</p>
         </YasalBolum>
