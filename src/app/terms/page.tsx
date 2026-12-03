@@ -23,7 +23,7 @@ export default function TermsPage() {
       <YasalSayfa
         baslik="Maraton Kullanım Koşulları"
         aciklama="Bu koşullar, eğitim ve çalışma takibi için sunulan Maraton mobil uygulamasının kullanımına ilişkin temel kuralları açıklar."
-        guncelleme="17 Kasım 2026"
+        guncelleme="3 Aralık 2026"
       >
         <YasalBolum baslik="Hizmetin kapsamı">
           <p>
@@ -66,9 +66,9 @@ export default function TermsPage() {
           <p>
             Maraton ücretsiz kullanılır. Maraton+ isteğe bağlı ücretli bir
             pakettir; ücretsiz sürümün sınırlarını kaldırır ve ek analizler sunar.
-            Yeni hesaplarda ilk 14 gün (Nisan–Haziran aylarında açılan hesaplarda
-            7 gün) tüm özellikler açıktır. Bu dönem için ödeme bilgisi istenmez ve
-            dönem bitince otomatik ücret alınmaz.
+            Maraton+&apos;ı bir kez 7 gün ücretsiz deneyebilirsiniz. Deneme
+            uygulamadaki &quot;7 gün ücretsiz başla&quot; ile başlar, ödeme bilgisi
+            istenmez ve 7 gün sonra kendiliğinden biter; otomatik ücret alınmaz.
           </p>
           <p>
             Satın alımlar App Store veya Google Play hesabınız üzerinden yapılır ve
